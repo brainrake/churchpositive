@@ -448,12 +448,8 @@ statusPanel model =
             , Html.span [ Attr.class "status-meta" ] [ Html.text meta ]
             ]
         , Html.p [ Attr.class "prompt" ] [ Html.text prompt ]
-        , case model.notice of
-            Just notice ->
-                Html.p [ Attr.class "notice" ] [ Html.text notice ]
-
-            Nothing ->
-                Html.text ""
+        , Html.p [ Attr.class "notice" ]
+            [ Html.text (Maybe.withDefault "" model.notice) ]
         ]
 
 
@@ -523,9 +519,9 @@ controls model =
             , button "new" "New game" [] True NewGame
             , button "ghost" "Rules" [] True OpenRules
             ]
-        , case model.selected of
-            Just kind ->
-                Html.div [ Attr.class "selection-line" ]
+        , Html.div [ Attr.class "selection-line" ]
+            (case model.selected of
+                Just kind ->
                     [ Html.span
                         [ Attr.classList
                             [ ( "swatch", True )
@@ -547,8 +543,11 @@ controls model =
                         )
                     ]
 
-            Nothing ->
-                Html.text ""
+                Nothing ->
+                    [ Html.span [ Attr.class "selection-hint" ]
+                        [ Html.text "No building selected" ]
+                    ]
+            )
         ]
 
 
@@ -846,7 +845,8 @@ pieceGroup game group =
     in
     Svg.g
         [ SA.class
-            ("piece " ++ sideClass
+            ("piece "
+                ++ sideClass
                 ++ (if last then
                         " last"
 

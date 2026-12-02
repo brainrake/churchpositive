@@ -296,14 +296,20 @@ body::before {
 
 .prompt {
   margin: 10px 0 0;
+  min-height: 1.45em;
   font-size: 15px;
   line-height: 1.45;
 }
 
 .notice {
   margin: 8px 0 0;
+  min-height: 1.35em;
+  overflow: hidden;
   color: #e8b489;
   font-size: 13px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .tray-panel {
@@ -556,8 +562,16 @@ kbd {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-height: 1.2em;
+  overflow: hidden;
   color: var(--muted);
   font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.selection-hint {
+  opacity: 0.65;
 }
 
 .swatch {
@@ -806,6 +820,12 @@ kbd {
 
   .piece-grid {
     grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .prompt {
+    min-height: 2.9em;
   }
 }
 
